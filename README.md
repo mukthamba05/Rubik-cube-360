@@ -19,4 +19,3 @@ A visually appealing 3D Rubik's Cube created using HTML and CSS. The project dem
   - CSS Animation
   - Perspective
 
-## Project Structure
