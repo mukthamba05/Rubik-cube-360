@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    perspective: 1000px;
+}
+.scene {
+    width: 220px;
+    height: 220px;  
+}
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spin 7s infinite linear;
+}
+.face {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+    background:#000;
+    border-radius: 10px;
+}
+.face div {
+    border-radius: 6px;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+}
+.front {
+    transform:rotateY(0deg) translateZ(110px);
+}
+.back {
+    transform:rotateY(180deg) translateZ(110px);
+}
+.right {
+    transform:rotateY(90deg) translateZ(110px);
+}
+.left {
+    transform:rotateY(-90deg) translateZ(110px);
+}
+.top {
+    transform:rotateX(90deg) translateZ(110px);
+}
+.bottom {
+    transform:rotateX(-90deg) translateZ(110px);
+}
+
+.front div{ background: #ff3b3b;}
+.back div{ background: #f628b5;}
+.right div{ background: #0a2e52;}
+.left div{ background: #00c853;}
+.top div{ background: #18c2bf;}
+.bottom div{ background: #ffffff; border: 1px solid #cccccc;}
+
+@keyframes spin {
+    0%{
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    50%{
+        transform: rotateX(180deg) rotateY(180deg);
+    }
+    100%{
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
